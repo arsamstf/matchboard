@@ -1,5 +1,34 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+test("initial assignments and labels are logged once, then removals are tracked", () => {
+  const board = seed();
+  const task = {
+    ...blank("todo"),
+    title: "Check access",
+    assignees: board.team.slice(0, 2).map((m) => m.id),
+    labels: [board.labels[0].id],
+  };
+  const created = change(board, task);
+  const saved = change(created, { ...task, description: "Updated" });
+  const cleared = change(saved, {
+    ...saved.tasks[0],
+    assignees: [],
+    labels: [],
+  });
+  assert.deepEqual(
+    cleared.tasks[0].activity.map((e) => e.body),
+    [
+      "Created task in To Do",
+      "Assigned " + board.team[0].name,
+      "Assigned " + board.team[1].name,
+      "Added label " + board.labels[0].name,
+      "Edited description",
+      "Unassigned " + board.team[0].name,
+      "Unassigned " + board.team[1].name,
+      "Removed label " + board.labels[0].name,
+    ],
+  );
+});
 import { date, seed, change, urgency, blank } from "../src/model.ts";
 test("due date boundaries and completed tasks", () => {
   const task = blank("todo");

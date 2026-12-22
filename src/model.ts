@@ -87,21 +87,21 @@ export function change(board: Board, t: Task): Board {
         t.due_date ? "Due date set to " + t.due_date : "Removed due date",
       );
     if (old.cover !== t.cover) changes.push("Updated cover");
-    for (const key of ["assignees", "labels"] as const) {
-      const list = key === "labels" ? board.labels : board.team;
-      for (const item of list) {
-        const has = t[key].includes(item.id);
-        if (has !== old[key].includes(item.id))
-          changes.push(
-            (key === "labels"
-              ? has
-                ? "Added label "
-                : "Removed label "
-              : has
-                ? "Assigned "
-                : "Unassigned ") + item.name,
-          );
-      }
+  }
+  for (const key of ["assignees", "labels"] as const) {
+    const list = key === "labels" ? board.labels : board.team;
+    for (const item of list) {
+      const has = t[key].includes(item.id);
+      if (has !== (old?.[key].includes(item.id) ?? false))
+        changes.push(
+          (key === "labels"
+            ? has
+              ? "Added label "
+              : "Removed label "
+            : has
+              ? "Assigned "
+              : "Unassigned ") + item.name,
+        );
     }
   }
   const next = {
