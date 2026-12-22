@@ -160,6 +160,7 @@ kbd {
   font-weight: 500;
 }
 .guest span {
+  filter: grayscale(1);
   font-size: 26px;
 }
 .toolbar {
@@ -230,7 +231,7 @@ h1 {
 .stack .avatar + .avatar {
   margin-left: -8px;
 }
-.stack .avatar:last-child:not(:has(img)) {
+.stack .extra {
   color: #fff;
   background: #343940;
 }
@@ -313,6 +314,7 @@ h2 {
   font-weight: 730;
 }
 .lanehead span {
+  white-space: nowrap;
   font-size: 13px;
   color: var(--light);
   margin-left: 5px;
@@ -391,11 +393,12 @@ h2 {
   padding-bottom: 10px;
 }
 .cover .tag {
+  background: color-mix(in srgb, currentColor 17%, #101315) !important;
+  box-shadow: 0 1px 6px #0005;
   backdrop-filter: blur(10px);
-  background: #124735eb !important;
-  color: #b1ffdc !important;
 }
 .cover button {
+  background: #0c10169c;
   filter: drop-shadow(0 1px 3px #000);
 }
 .body {

@@ -14,6 +14,7 @@ import {
   change,
 } from "./model";
 import { Avatar, Tag } from "./Card";
+const taskCount = (n: number) => n + (n === 1 ? " task" : " tasks");
 export type Commit = (next: Board, stay?: boolean) => Promise<boolean>;
 export function Dialog({
   title,
@@ -88,12 +89,11 @@ export function Directory({
               <Tag item={item} />
             )}
             <small>
-              {
+              {taskCount(
                 board.tasks.filter((t) =>
                   t[member ? "assignees" : "labels"].includes(item.id),
-                ).length
-              }{" "}
-              tasks
+                ).length,
+              )}
             </small>
           </div>
         ))}

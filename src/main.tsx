@@ -203,7 +203,7 @@ function Workspace({
             <div className="stats">
               <span>
                 <ClipboardList />
-                {tasks.length} tasks
+                {tasks.length} {tasks.length === 1 ? "task" : "tasks"}
               </span>
               <span>
                 <CircleCheck />
@@ -241,7 +241,8 @@ function Workspace({
         {(query || num > 0) && (
           <div className="results">
             {visible.length
-              ? visible.length + " matching tasks"
+              ? visible.length +
+                (visible.length === 1 ? " matching task" : " matching tasks")
               : "No matching tasks"}
             <button onClick={clear}>
               <X />

@@ -179,7 +179,7 @@ export function Card({ board, t, open, menu }: Props) {
               <Avatar key={m.id} item={m} />
             ))}
             {members.length > 2 && (
-              <span className="avatar">+{members.length - 2}</span>
+              <span className="avatar extra">+{members.length - 2}</span>
             )}
           </div>
         </footer>
