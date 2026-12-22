@@ -10,12 +10,15 @@
   --card: #1a1d21;
   color-scheme: dark;
 }
-body::before {
+body::before,
+body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
+}
+body::before {
+  z-index: -2;
   background:
     linear-gradient(
       180deg,
@@ -26,6 +29,12 @@ body::before {
       #090d14dc
     ),
     url("/match-night.webp") center 28% / cover no-repeat;
+}
+body::after {
+  z-index: -1;
+  background: linear-gradient(135deg, #d4eaff12, #bcdcff05 48%, #111a2824);
+  -webkit-backdrop-filter: blur(4px) saturate(115%);
+  backdrop-filter: blur(4px) saturate(115%);
 }
 @media (orientation: portrait) {
   body::before {
