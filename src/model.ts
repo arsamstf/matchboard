@@ -248,16 +248,12 @@ export function seed(): Board {
     labels,
     tasks: rows,
     comments: tasks.flatMap((row, i) =>
-      row
-        .slice(2)
-        .map((body, j) => ({
-          id: id(),
-          body,
-          task_id: rows[i].id,
-          created_at: new Date(
-            Date.now() - (i + 2 - j) * 3600000,
-          ).toISOString(),
-        })),
+      row.slice(2).map((body, j) => ({
+        id: id(),
+        body,
+        task_id: rows[i].id,
+        created_at: new Date(Date.now() - (i + 2 - j) * 3600000).toISOString(),
+      })),
     ),
   };
 }
