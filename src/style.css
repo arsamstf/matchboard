@@ -10,6 +10,28 @@
   --card: #1a1d21;
   color-scheme: dark;
 }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #090d14bd,
+      #090d1473 15%,
+      #090d14ad 32%,
+      #090d14bd 66%,
+      #090d14dc
+    ),
+    url("/match-night.webp") center 28% / cover no-repeat;
+}
+@media (orientation: portrait) {
+  body::before {
+    background-position: center, 69% center;
+  }
+}
 * {
   box-sizing: border-box;
 }
@@ -83,6 +105,7 @@ svg {
   stroke-width: 1.9;
 }
 header {
+  background: #0e1013ac;
   border-bottom: 1px solid #2d3035;
 }
 nav,
