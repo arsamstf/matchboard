@@ -32,4 +32,4 @@ The save_board function applies changes transactionally with the caller's privil
 - `node --env-file=.env.local tests/cloud.integration.js` exercises two new anonymous sessions against a configured project. It deletes the test board afterward. The two anonymous auth identities remain.
 - `npm run build` checks TypeScript and produces the production bundle.
 
-The two football covers are generated artwork. Sample portraits come from Random User (men/32, women/44, men/11, women/68). Icons use Lucide and the type stack prefers locally installed GT Walsheim, with bundled DM Sans as the fallback.
+The two football covers are generated artwork. Sample portraits come from Random User (men/32, women/44, men/11, women/68). Icons use Lucide and the type stack prefers locally installed GT Walsheim, with bundled Outfit as the fallback.
