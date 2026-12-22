@@ -37,7 +37,7 @@ import {
 import { cloud, load, save } from "./store";
 import { Avatar, Card, Lane } from "./Card";
 import { Dialog, Directory, Editor, Filters, defaults } from "./Panels";
-import "@fontsource-variable/inter/latin.css";
+import "@fontsource-variable/inter/index.css";
 import "./style.css";
 const message = (err: unknown) =>
   err && typeof err === "object" && "message" in err

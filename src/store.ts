@@ -1,12 +1,18 @@
 import { type Board, seed } from "./model";
-import { createClient } from "@supabase/supabase-js";
+
 const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key } = import.meta.env;
-const db = url && key ? createClient(url, key) : null;
+const connection =
+  url && key
+    ? import("@supabase/supabase-js").then(({ createClient }) =>
+        createClient(url, key),
+      )
+    : null;
 const localKey = "matchboard-v1";
-export const cloud = !!db;
+export const cloud = !!connection;
 export async function save(next: Board, previous?: Board) {
   const { tasks, comments, ...board } = next;
   const result = { ...next, revision: next.revision + 1 };
+  const db = await connection;
   if (db) {
     const { error } = await db.rpc("save_board", {
       board,
@@ -22,6 +28,7 @@ export async function save(next: Board, previous?: Board) {
   return result;
 }
 export async function load(): Promise<Board> {
+  const db = await connection;
   if (!db) {
     if (url || key) throw Error("Both Supabase settings are required.");
     const local = localStorage.getItem(localKey);
